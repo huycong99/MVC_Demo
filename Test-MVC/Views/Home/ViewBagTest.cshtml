@@ -1,0 +1,17 @@
+﻿@{
+    var productViewBag = ViewBag.Product as Product;
+    var orderViewBag = ViewBag.Order as Order;
+}
+
+<h1>Product Order Details (Using ViewBag)</h1>
+<h2>Product Information</h2>
+<p><strong>Product Name:</strong> @productViewBag?.Name</p>
+<p><strong>Price:</strong> @productViewBag?.Price</p>
+<p><strong>Description:</strong> @productViewBag?.Description</p>
+<h2>Order Information</h2>
+<p><strong>Order ID:</strong> @orderViewBag?.OrderId</p>
+<p><strong>Order Date:</strong> @orderViewBag?.OrderDate.ToString("MM/dd/yyyy")</p>
+
+@{
+    Layout = "~/Views/Shared/_ProductLayout.cshtml";
+}

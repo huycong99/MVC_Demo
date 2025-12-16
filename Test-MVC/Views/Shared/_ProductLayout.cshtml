@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product - @ViewBag.Title</title>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        /* style demo */
+        .product-header {
+            background: #3fa9f5;
+            padding: 15px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .product-container {
+            display: flex;
+            min-height: 80vh;
+        }
+
+        .product-sidebar {
+            width: 200px;
+            background: #f2f2f2;
+            padding: 15px;
+        }
+
+        .product-content {
+            flex: 1;
+            padding: 20px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="product-header">
+        Product Management Area
+    </div>
+
+    <div class="product-container">
+
+        <!-- SIDEBAR -->
+        <div class="product-sidebar">
+            <h3>Product Menu</h3>
+            <ul>
+                <li><a href="/Product">Product List</a></li>
+                <li><a href="/Product/Create">Create Product</a></li>
+                <li><a href="/Product/Report">Reports</a></li>
+            </ul>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="product-content">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- SCRIPTS (cho phép view con override) -->
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

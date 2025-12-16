@@ -1,0 +1,12 @@
+﻿<h2>Demo Click</h2>
+
+<form asp-controller="Button" asp-action="ButtonClick" method="post">
+    <button type="submit">Bấm tôi</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <p style="color: green; font-weight: bold;">
+        @ViewBag.Message
+    </p>
+}

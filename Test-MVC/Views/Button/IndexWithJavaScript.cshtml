@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title = "Demo Partial + JS";
+}
+
+<h2>Demo Partial View + JavaScript</h2>
+
+<button id="btnLoadPartial">Bấm để load partial</button>
+
+
+<div id="partialContainer"></div>
+
+<script>
+    document.getElementById("btnLoadPartial").addEventListener("click", function () {
+
+        // gọi tới action trả về partial: /Home/GetMessagePartial
+        fetch('/Button/GetMessagePartial')
+            .then(response => response.text())        
+            .then(html => {
+                document.getElementById("partialContainer").innerHTML = html;
+            })
+            .catch(err => console.error(err));
+    });
+</script>

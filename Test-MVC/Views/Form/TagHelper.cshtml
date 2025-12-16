@@ -1,0 +1,18 @@
+﻿@using Test_MVC.ViewModel
+@model UserLoginVm
+
+<form method="post" asp-action="Login" asp-controller="Form">
+
+    <input asp-for="Username" />
+
+    @*  tự sinh <input type="text" id="FullName" name="FullName" /> *@
+    <input asp-for="Password" />
+
+    <input  asp-for="Email" />
+
+    @* tự sinh -> có check validate phía frontend <input type="email" name="Email" data-val="true" data-val-required="Email is required" data-val-email="Email is invalid" /> *@
+
+    <button type="submit"> submit </button>
+</form>
+
+

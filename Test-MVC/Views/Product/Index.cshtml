@@ -1,0 +1,38 @@
+﻿@using Test_MVC.ViewModel
+@model List<ProductViewModel>
+
+
+<h2>Danh sách sản phẩm</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Không có sản phẩm.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped" style="max-width:800px;">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Name</td>
+                    <td>@p.Price.ToString("N0")</td>
+                    <td>
+                        <a href="@Url.Action("Detail", "Product", new { id = p.Id })">
+                            Xem chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
